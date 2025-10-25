@@ -1,0 +1,85 @@
+import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+import { getallstudentsApi } from './services/AllApis'
+import { deletestudentbyID } from './services/AllApis'
+
+const Landing = () => {
+    const [data, setdata] = useState([])
+    const handledelete = async (id) => {
+        const result = await deletestudentbyID(id)
+        fetchallproducts()
+        console.log(result);
+
+    }
+
+
+    const fetchallproducts = async () => {
+        const result = await getallstudentsApi()
+        console.log(result);
+
+        setdata(result.data)
+    }
+
+    useEffect(() => {
+        fetchallproducts()
+
+    }, [])
+    const nav = useNavigate()
+    const handleupdateclick = () => {
+        nav('/update/:id')
+    }
+    return (
+        <>
+
+            <div className="container d-flex justify-content-center align-items-center" style={{ height: "100vh" }}>
+
+                <table className='table table-bordered table-success'>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>email</th>
+                            <th>cource</th>
+                            <th>batch</th>
+                            <th>Grade</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {
+                            data.map((item) => (
+                                <tr>
+                                    <td>{item.name}</td>
+                                    <td>{item.email}</td>
+                                    <td>{item.cource}</td>
+                                    <td>{item.batch}</td>
+                                    <td>{item.grade}</td>
+
+                                    <td  >
+
+                                        <button onClick={() => handledelete(item._id)} className='btn btn-danger m-1 '>Delete</button>
+
+                                        <button onClick={handleupdateclick} className='btn btn-success m-1'>Updtae</button>
+
+                                    </td>
+                                </tr>
+
+                            ))
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        </>
+    )
+}
+
+export default Landing
+
+
+implement search functionality using name cource or batch and dlete functionality with a window pop up with cancel option
